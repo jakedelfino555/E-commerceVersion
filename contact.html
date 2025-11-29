@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Bluewave Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Crucial Shop</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item active"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-lg-3">
+          <a class="btn btn-outline-primary position-relative" href="cart.html">
+            Cart <span class="badge bg-primary text-white ms-2" data-cart-counter>0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="container my-5">
+  <div class="row">
+    <div class="col-lg-6">
+      <h3>Contact us</h3>
+      <p class="text-muted-sm">Have questions? Send us a message. This form is static and only validates client-side.</p>
+
+      <form id="contactForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label">Name</label>
+          <input required class="form-control" id="name">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input required type="email" class="form-control" id="email">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Message</label>
+          <textarea required class="form-control" id="message" rows="5"></textarea>
+        </div>
+        <div>
+          <button class="btn btn-primary" id="sendBtn">Send Message</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card p-3">
+        <h5>Visit us</h5>
+        <p class="text-muted-sm">Sample address: 100 Example St., Cebu, Philippines</p>
+        <p class="text-muted-sm">Email: support@crucialshop.example</p>
+        <p class="text-muted-sm">Phone: +63 912 345 6789</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div><strong>Crucial Shop</strong> © <span id="year"></span></div>
+    <div>
+      <a class="me-2 text-muted-sm" href="#">Twitter</a>
+      <a class="me-2 text-muted-sm" href="#">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('newsBtn')?.addEventListener('click', ()=>{
+    const e = document.getElementById('newsEmail');
+    if(!e || !e.value) return alert('Enter an email (demo).');
+    alert('Subscribed (demo) — ' + e.value);
+    e.value = '';
+  });
+
+  document.getElementById('contactForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if(!name || !email || !message){
+      alert("Please fill all required fields.");
+      return;
+    }
+    alert("Thanks, " + name + "! Your message has been received (demo).");
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crucial Shop — Products</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Crucial Shop</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item active"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-lg-3">
+          <a class="btn btn-outline-primary position-relative" href="cart.html">
+            Cart <span class="badge bg-primary text-white ms-2" data-cart-counter>0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="container my-5">
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <div>
+      <h2 class="mb-0">Products</h2>
+      <div class="text-muted-sm">Browse our curated items</div>
+    </div>
+    <div>
+      <input class="form-control" id="searchBox" placeholder="Search products..." style="min-width:260px;">
+    </div>
+  </div>
+
+  <div class="row g-4" id="product-grid">
+    <!-- Product cards generated statically for assignment -->
+    <!-- Product 1 -->
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card product-card">
+        <img src="wirelessheadphone.png" class="product-img" alt="Wireless Headphones">
+        <div class="card-body">
+          <h6 class="card-title">Wireless Headphones</h6>
+          <p class="text-muted-sm small">Comfortable fit, noise isolation.</p>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <strong>₱ 2,999.00</strong>
+            <button class="btn btn-sm btn-primary" data-add-to-cart data-id="p1" data-title="Wireless Headphones" data-price="2999" data-image="https://via.placeholder.com/600x400?text=Wireless+Headphones">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card product-card">
+        <img src="smartwatch.png" class="product-img" alt="Smart Watch">
+        <div class="card-body">
+          <h6 class="card-title">Smart Watch</h6>
+          <p class="text-muted-sm small">Activity tracking, waterproof.</p>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <strong>₱ 4,250.00</strong>
+            <button class="btn btn-sm btn-primary" data-add-to-cart data-id="p2" data-title="Smart Watch" data-price="4250" data-image="https://via.placeholder.com/600x400?text=Smart+Watch">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card product-card">
+        <img src="portablespeaker.png" class="product-img" alt="Portable Speaker">
+        <div class="card-body">
+          <h6 class="card-title">Portable Speaker</h6>
+          <p class="text-muted-sm small">Big sound. Compact design.</p>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <strong>₱ 1,599.00</strong>
+            <button class="btn btn-sm btn-primary" data-add-to-cart data-id="p3" data-title="Portable Speaker" data-price="1599" data-image="https://via.placeholder.com/600x400?text=Portable+Speaker">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card product-card">
+        <img src="wirelesscharger.png" class="product-img" alt="Wireless Charger">
+        <div class="card-body">
+          <h6 class="card-title">Wireless Charger</h6>
+          <p class="text-muted-sm small">Fast-charging pad for phones.</p>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <strong>₱ 749.00</strong>
+            <button class="btn btn-sm btn-primary" data-add-to-cart data-id="p4" data-title="Wireless Charger" data-price="749" data-image="https://via.placeholder.com/600x400?text=Wireless+Charger">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add more cards as needed -->
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div><strong>Crucial Shop</strong> © <span id="year"></span></div>
+    <div>
+      <a class="me-2 text-muted-sm" href="#">Twitter</a>
+      <a class="me-2 text-muted-sm" href="#">Facebook</a>
+      <a class="text-muted-sm" href="#">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // simple search
+  const searchBox = document.getElementById('searchBox');
+  searchBox?.addEventListener('input', (e)=>{
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#product-grid .card').forEach(card=>{
+      const title = card.querySelector('.card-title')?.textContent.toLowerCase() || '';
+      const desc = card.querySelector('.text-muted-sm')?.textContent.toLowerCase() || '';
+      const show = (!q) || title.includes(q) || desc.includes(q);
+      card.parentElement.style.display = show ? "" : "none";
+    });
+  });
+
+  // sort (client-side)
+  document.getElementById('sortSelect')?.addEventListener('change', (e)=>{
+    const val = e.target.value;
+    const grid = document.getElementById('product-grid');
+    const items = Array.from(grid.children);
+    if(val === 'price-asc' || val === 'price-desc'){
+      items.sort((a,b)=>{
+        const pa = parseFloat(a.querySelector('[data-price]')?.dataset.price || a.querySelector('.price-badge')?.textContent.replace(/[₱, ]/g,'') || 0);
+        const pb = parseFloat(b.querySelector('[data-price]')?.dataset.price || b.querySelector('.price-badge')?.textContent.replace(/[₱, ]/g,'') || 0);
+        return val === 'price-asc' ? pa - pb : pb - pa;
+      });
+      items.forEach(i => grid.appendChild(i));
+    } else {
+      // default: do nothing
+    }
+  });
+
+  document.getElementById('newsBtn')?.addEventListener('click', ()=>{
+    const e = document.getElementById('newsEmail');
+    if(!e || !e.value) return alert('Enter an email (demo).');
+    alert('Subscribed (demo) — ' + e.value);
+    e.value = '';
+  });
+</script>
+</body>
+</html>
+

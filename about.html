@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — Crucial Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Crucial Shop</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item active"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-lg-3">
+          <a class="btn btn-outline-primary position-relative" href="cart.html">
+            Cart <span class="badge bg-primary text-white ms-2" data-cart-counter>0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="container my-5">
+  <div class="row g-4 align-items-center">
+    <div class="col-md-6">
+      <h2>About Crucial Shop</h2>
+      <p class="text-muted-sm">Crucial Shop is a small online store specializing in affordable tech accessories and lifestyle gadgets. We focus on well-designed, useful products that are reliable and easy to use.</p>
+
+      <h5 class="mt-4">Our vision</h5>
+      <p class="text-muted-sm">Deliver value by combining clean design with practical features. We aim for a simple, enjoyable shopping experience.</p>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card p-3">
+        <div class="d-flex gap-3 align-items-center">
+          <div>
+            <strong>Wrong Turn</strong>
+            <div class="text-muted-sm">Founder & Web Developer</div>
+            <p class="text-muted-sm small mt-2">BS Information Technology graduate with skills in web development, HTML/CSS/JavaScript, and Bootstrap. Passionate about UX and front-end engineering.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div><strong>Crucial Shop</strong> © <span id="year"></span></div>
+    <div>
+      <a class="me-2 text-muted-sm" href="#">Twitter</a>
+      <a class="me-2 text-muted-sm" href="#">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('newsBtn')?.addEventListener('click', ()=>{
+    const e = document.getElementById('newsEmail');
+    if(!e || !e.value) return alert('Enter an email (demo).');
+    alert('Subscribed (demo) — ' + e.value);
+    e.value = '';
+  });
+</script>
+</body>
+</html>

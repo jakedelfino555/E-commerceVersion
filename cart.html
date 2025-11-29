@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crucial Shop — Cart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <style>.text-muted-sm { color:#6c757d; font-size:0.95rem; }</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Crucial Shop</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-lg-3">
+          <a class="btn btn-outline-primary position-relative" href="cart.html" aria-label="Open cart">
+            Cart <span class="badge bg-primary text-white ms-2" data-cart-counter>0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="container my-5">
+  <h2>Shopping Cart</h2>
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="card p-3">
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Product</th>
+                <th>Price</th>
+                <th style="width:140px;">Quantity</th>
+                <th>Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cart-items"></tbody>
+          </table>
+        </div>
+
+        <div class="text-center my-3" id="cart-empty">
+          <p class="mb-2">Your cart is empty.</p>
+          <a href="index.html" class="btn btn-primary">Shop Products</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card p-3">
+        <h5>Order summary</h5>
+        <div class="d-flex justify-content-between mt-3">
+          <div class="text-muted">Subtotal</div>
+          <div id="cart-subtotal">₱ 0.00</div>
+        </div>
+        <p class="text-muted-sm mt-2">Shipping and taxes calculated at checkout.</p>
+        <div class="d-grid gap-2 mt-3">
+          <button id="checkoutBtn" class="btn btn-primary">Proceed to Checkout</button>
+          <button id="clearCartBtn" class="btn btn-outline-danger">Clear Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container d-flex justify-content-between align-items-center py-4">
+    <div><strong>Crucial Shop</strong> © <span id="year"></span></div>
+    <div>
+      <a class="me-2 text-muted-sm" href="#">Twitter</a>
+      <a class="me-2 text-muted-sm" href="#">Facebook</a>
+      <a class="text-muted-sm" href="#">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Load shared cart implementation (must be before code that calls Cart) -->
+<script src="js/cart.js"></script>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Clear cart button (works with Cart API)
+  document.getElementById('clearCartBtn').addEventListener('click', ()=>{
+    if (confirm('Clear your cart?')) {
+      Cart.clearCart();
+    }
+  });
+
+  // Checkout button: uses Cart.getTotals(), shows success banner inside cart.js
+  document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+    const totals = Cart.getTotals();
+    if ((totals.count || 0) === 0) {
+      alert('Your cart is empty.');
+      return;
+    }
+    // UI state will be handled by cart.js's attachCheckoutBehavior (but we keep this as extra)
+    // Trigger click handled in cart.js (it also shows banner and clears cart)
+    document.getElementById('checkoutBtn').click();
+  });
+</script>
+</body>
+</html>

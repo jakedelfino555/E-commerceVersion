@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crucial Shop — Home</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Optional: your stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
+
+  <style>
+    /* Small local improvements to make the page look neat if CSS missing */
+    .product-img { width:100%; height:180px; object-fit:contain; background:#fafafa; border-radius:6px; }
+    .text-muted-sm { color:#6c757d; font-size:0.95rem; }
+    .product-card { height:100%; display:flex; flex-direction:column; gap:8px; }
+    .product-card .card-body { flex:1 0 auto; }
+  
+    #toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1080;
+      padding: 10px 14px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.12);
+      background: #212529;
+      color: #fff;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .18s, transform .18s;
+      pointer-events: none;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Crucial Shop</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-lg-3">
+          <a class="btn btn-outline-primary position-relative" href="cart.html" aria-label="Open cart">
+            Cart <span class="badge bg-primary text-white ms-2" data-cart-counter>0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="container my-5">
+  <div class="hero d-flex align-items-center gap-4 flex-column flex-md-row">
+    <div class="flex-grow-1">
+      <h1 class="display-6">Premium gadgets, curated for you</h1>
+      <p class="text-muted-sm">Quality accessories and modern essentials — fast shipping, simple returns. Discover our best sellers and limited collections.</p>
+      <a href="products.html" class="btn btn-primary btn-lg">Shop Products</a>
+    </div>
+    <div style="width:220px;">
+      <img src="features.png" class="img-fluid rounded" alt="Featured product photo" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/400x250?text=Featured'">
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="container">
+  <h3 class="mb-3">Featured</h3>
+  <div class="row g-3">
+    <!-- Product card 1 -->
+    <div class="col-12 col-md-4">
+      <div class="card product-card p-3 h-100" aria-label="Wireless Headphones card">
+        <img src="wirelessheadphone.png" class="product-img mb-3" alt="Wireless Headphones" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/600x400?text=Wireless+Headphones'">
+        <div class="card-body p-0">
+          <h5>Wireless Headphones</h5>
+          <p class="text-muted-sm">Comfortable noise isolation — 24h battery life.</p>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <strong>₱ 2,999.00</strong>
+            <button class="btn btn-sm btn-primary" data-add-to-cart data-id="p1" data-title="Wireless Headphones" data-price="2999" data-image="wirelessheadphone.png" aria-label="Add Wireless Headphones to cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product card 2 -->
+    <div class="col-12 col-md-4">
+      <div class="card product-card p-3 h-100" aria-label="Smart Watch card">
+        <img src="smartwatch.png" class="product-img mb-3" alt="Smart Watch" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/600x400?text=Smart+Watch'">
+        <div class="card-body p-0">
+          <h5>Smart Watch</h5>
+          <p class="text-muted-sm">Activity tracking and custom watch faces.</p>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <strong>₱ 4,250.00</strong>
+            <button class="btn btn-sm btn-primary" data-add-to-cart data-id="p2" data-title="Smart Watch" data-price="4250" data-image="smartwatch.png" aria-label="Add Smart Watch to cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product card 3 -->
+    <div class="col-12 col-md-4">
+      <div class="card product-card p-3 h-100" aria-label="Portable Speaker card">
+        <img src="portablespeaker.png" class="product-img mb-3" alt="Portable Speaker" loading="lazy" onerror="this.onerror=null;this.src='https://via.placeholder.com/600x400?text=Portable+Speaker'">
+        <div class="card-body p-0">
+          <h5>Portable Speaker</h5>
+          <p class="text-muted-sm">Water-resistant. Big sound in a small package.</p>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <strong>₱ 1,599.00</strong>
+            <button class="btn btn-sm btn-primary" data-add-to-cart data-id="p3" data-title="Portable Speaker" data-price="1599" data-image="portablespeaker.png" aria-label="Add Portable Speaker to cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer mt-5 py-3">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+    <div class="mb-2 mb-md-0">
+      <strong>Crucial Shop</strong> © <span id="year"></span>
+      <div class="text-muted-sm">Made with care</div>
+    </div>
+    <div>
+      <a class="me-2 text-muted-sm" href="#" aria-label="Twitter">Twitter</a>
+      <a class="me-2 text-muted-sm" href="#" aria-label="Facebook">Facebook</a>
+      <a class="text-muted-sm" href="#" aria-label="Instagram">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast / small notification -->
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Bootstrap JS bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Key used in localStorage
+  const CART_KEY = 'crucial_cart';
+
+  // Safe helper: parse float and keep 2 decimals
+  function parsePrice(v) {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0;
+  }
+
+  // Read cart from localStorage
+  function getCart() {
+    try {
+      return JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    } catch (e) {
+      console.error('Failed to parse cart:', e);
+      return [];
+    }
+  }
+
+  // Save cart and update counter
+  function saveCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    renderCartCounter();
+  }
+
+  // Increment product in cart (or add if missing)
+  function addToCart(item) {
+    const cart = getCart();
+    const existing = cart.find(i => i.id === item.id);
+    if (existing) {
+      existing.qty = (existing.qty || 1) + 1;
+    } else {
+      cart.push(Object.assign({}, item, { qty: 1 }));
+    }
+    saveCart(cart);
+    showToast(`${item.title} added to cart`);
+  }
+
+  // Update the cart counter badge
+  function renderCartCounter() {
+    const counter = document.querySelector('[data-cart-counter]');
+    if (!counter) return;
+    const cart = getCart();
+    const totalQty = cart.reduce((s, it) => s + (it.qty || 0), 0);
+    counter.textContent = totalQty;
+  }
+
+  // Simple toast/notification
+  let toastTimer = null;
+  function showToast(message, ms = 1300) {
+    const el = document.getElementById('toast');
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+  }
+
+  // Event delegation: listen for add-to-cart buttons
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-add-to-cart]');
+    if (!btn) return;
+    const id = btn.getAttribute('data-id');
+    const title = btn.getAttribute('data-title') || btn.getAttribute('aria-label') || 'Product';
+    const price = parsePrice(btn.getAttribute('data-price') || btn.dataset.price || 0);
+    const image = btn.getAttribute('data-image') || '';
+    if (!id) return console.warn('Product has no id');
+    addToCart({ id, title, price, image });
+  });
+
+  // On load set year and counter
+  document.addEventListener('DOMContentLoaded', () => {
+    // Footer year
+    const y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
+
+    // Initialize cart counter
+    renderCartCounter();
+  });
+
+  // Optional: expose small API for other scripts (like cart.html) to reuse
+  window.CrucialCart = {
+    getCart,
+    saveCart,
+    CART_KEY
+  };
+</script>
+</body>
+</html>
